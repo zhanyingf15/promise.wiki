@@ -20,6 +20,7 @@
    * [IPromise build()](#ipromise-build)
 * [Promise的静态方法](#promise的静态方法)
    * [static IPromise all(IPromise ...promises)](#static-ipromise-allipromise-promises)
+   * [static IPromise waitAll(IPromise ...promises)](#static-ipromise-waitallipromise-promises)
    * [static IPromise race(IPromise ...promises)](#static-ipromise-raceipromise-promises)
    * [static IPromise resolve()](#static-ipromise-resolve)
    * [static IPromise resolve(Object object)](#static-ipromise-resolveobject-object)
@@ -123,6 +124,8 @@ IPromise promise2 = new Promise.Builder().pool(fixedPool)
 ##### static IPromise all(IPromise ...promises)
 将多个 Promise 实例p1,...pn，包装成一个新的 Promise 实例 p,只有当p1-pn的状态都转为fulfilled时，p的状态才为fulfilled，此时p1-pn的返回值包装为一个数组Object[r1,...rn]作为p的终值。   
 只要p1-pn中任意一个被rejected，p的状态就转为rejected，将第一个被rejected的promise的拒因作为p的拒因，并尝试取消其余promise的执行(内部调用future.cancel(true))
+##### static IPromise waitAll(IPromise ...promises)
+将多个 Promise 实例p1,...pn，包装成一个新的 Promise 实例 p,等待p1-pn的状态全部转为fulfilled或rejected，p的状态转为fulfilled，将p1-pn的终值包装为一个数组Object[r1,...rn]作为p的终值。r1...rn的值取决于p1...pn的最终状态。假如p2异常结束，那么r2为一个throwable实例。不同于all，即便只要p1-pn中任意一个被rejected，p都会等待全部的promise执行完成
 ##### static IPromise race(IPromise ...promises)
 将多个 Promise p1,...pn实例，包装成一个新的 Promise 实例 p，只要p1-pn有一个状态发生改变，p的状态立即改变。并尝试取消其余promise的执行(内部调用future.cancel(true))   
 第一个改变的promise的状态和数据作为p的状态和数据
